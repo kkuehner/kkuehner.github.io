@@ -5,15 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kolja Kühner</title>
 <meta name="description" content="Kolja Kühner – Computational Science and Engineering at ETH Zürich. Robot learning, autonomous systems and projects.">
+<script>document.documentElement.classList.add('js');</script>
 <style>
   :root {
     --bg: #fafaf8; --fg: #1f1f1d; --muted: #6b6a65; --line: #e6e5e0;
     --accent: #2f5d8a; --bar: rgba(250, 250, 248, 0.88); --photo: #e9e8e3;
+    --card: #ffffff; --line-strong: #d3d2cb; --fill: rgba(120, 120, 128, 0.1);
+    --accent-soft: rgba(47, 93, 138, 0.09); --live: #2e9b62; --live-glow: rgba(46, 155, 98, 0.45);
+    --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 8px 24px -8px rgba(16, 24, 40, 0.10);
+    --shadow-strong: 0 2px 4px rgba(16, 24, 40, 0.06), 0 24px 48px -12px rgba(16, 24, 40, 0.24);
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --bg: #1d1e20; --fg: #e4e3df; --muted: #a09f99; --line: #33353a;
       --accent: #93b4d8; --bar: rgba(29, 30, 32, 0.88); --photo: #2a2c30;
+      --card: #242528; --line-strong: #45484f; --fill: rgba(120, 120, 128, 0.18);
+      --accent-soft: rgba(147, 180, 216, 0.12); --live: #4cc38a; --live-glow: rgba(76, 195, 138, 0.45);
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -8px rgba(0, 0, 0, 0.45);
+      --shadow-strong: 0 2px 4px rgba(0, 0, 0, 0.35), 0 20px 48px -10px rgba(0, 0, 0, 0.7);
     }
   }
   * { box-sizing: border-box; }
@@ -66,14 +75,66 @@
   h2 { font-size: 1.3rem; font-weight: 650; margin: 0 0 16px; letter-spacing: -0.005em; }
   .about p { margin: 0 0 14px; }
 
-  .project { padding: 18px 0; border-top: 1px solid var(--line); }
-  .project:last-child { border-bottom: 1px solid var(--line); }
+  /* Project groups */
+  .group { margin: 0 0 36px; }
+  .group:last-child { margin-bottom: 0; }
+  .group-title {
+    display: flex; align-items: center; gap: 10px; margin: 0 0 14px;
+    font-size: 0.78rem; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted);
+  }
+  .group-title .count {
+    font-size: 0.75rem; font-weight: 600; letter-spacing: 0; color: var(--muted);
+    background: var(--fill); border-radius: 999px; padding: 1px 8px;
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--muted); }
+  .dot.live { background: var(--live); box-shadow: 0 0 0 0 var(--live-glow); animation: pulse 2.4s ease-out infinite; }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 var(--live-glow); }
+    70%, 100% { box-shadow: 0 0 0 7px transparent; }
+  }
+
+  /* Project cards */
+  .project {
+    position: relative; margin: 0 0 14px; padding: 18px 22px 20px;
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+    box-shadow: var(--shadow);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .project:last-child { margin-bottom: 0; }
+  .project::before {
+    content: ""; position: absolute; left: -1px; top: 18px; bottom: 18px; width: 3px;
+    border-radius: 0 3px 3px 0; background: var(--accent); opacity: 0;
+    transform: scaleY(0.4); transition: opacity 0.25s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @media (hover: hover) {
+    .project:hover { transform: translateY(-3px); box-shadow: var(--shadow-strong); border-color: var(--line-strong); }
+    .project:hover::before { opacity: 1; transform: scaleY(1); }
+  }
+  .project:focus-within { box-shadow: var(--shadow-strong); border-color: var(--line-strong); }
   .head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
-  h3 { font-size: 1.02rem; font-weight: 600; margin: 0; }
-  .code { font-size: 0.875rem; white-space: nowrap; }
-  .code.private { color: var(--muted); }
-  .meta { font-size: 0.875rem; color: var(--muted); margin: 2px 0 6px; }
+  h3, h4 { font-size: 1.04rem; font-weight: 620; margin: 0; letter-spacing: -0.005em; }
+  .code {
+    font-size: 0.8125rem; font-weight: 550; white-space: nowrap; padding: 3px 10px; border-radius: 999px;
+    background: var(--accent-soft); transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  a.code:hover { text-decoration: none; background: var(--accent); color: var(--bg); }
+  .code.private { color: var(--muted); background: var(--fill); font-weight: 500; }
+  .meta { font-size: 0.875rem; color: var(--muted); margin: 4px 0 8px; }
   .project p { margin: 0; }
+
+  /* Scroll reveal (only when JS runs and motion is allowed) */
+  .js .reveal {
+    transition: opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s), transform 0.5s cubic-bezier(0.16, 1, 0.3, 1) var(--d, 0s),
+                box-shadow 0.25s ease, border-color 0.25s ease;
+  }
+  .js .reveal:not(.in) { opacity: 0; transform: translateY(12px); }
+  .js .reveal.done { transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease; }
+  @media (prefers-reduced-motion: reduce) {
+    .js .reveal:not(.in) { opacity: 1; transform: none; }
+    .project, .project::before { transition: none; }
+    .project:hover { transform: none; }
+    .dot.live { animation: none; }
+  }
 
   footer { max-width: 1000px; margin: 0 auto; padding: 0 24px 40px; font-size: 0.8rem; color: var(--muted); }
 
@@ -102,7 +163,7 @@
 <div class="wrap">
   <aside>
     <div class="photo">
-      <img src="photo.png" alt="Kolja Kühner" onerror="this.remove(); document.getElementById('initials').hidden = false;">
+      <img src="Photo.jpg" alt="Kolja Kühner" onerror="this.remove(); document.getElementById('initials').hidden = false;">
       <span class="initials" id="initials" hidden>KK</span>
     </div>
     <p class="who">BSc Computational Science and Engineering<br>ETH Zürich</p>
@@ -129,46 +190,82 @@
     <section id="projects">
       <h2>Projects</h2>
 
-      <article class="project">
-        <div class="head"><h3>Flight Dynamics, ARIS</h3><span class="code private">Team code private</span></div>
-        <div class="meta">ARIS student space initiative · since 2026</div>
-        <p>Simulation and analysis of rocket flight behaviour for ARIS’s rocket project EOS.</p>
-      </article>
+      <div class="group">
+        <h3 class="group-title"><span class="dot live" aria-hidden="true"></span>In progress <span class="count">5</span></h3>
 
-      <article class="project">
-        <div class="head"><h3>Mobility Credits for Fribourg</h3><a class="code" href="https://github.com/kkuehner/abmt2026-projectcode">Code ↗</a></div>
-        <div class="meta">ETH course project · 2026</div>
-        <p>Daily mobility-credit budgets with congestion-dependent prices in an agent-based transport simulation of the canton of Fribourg (MATSim/eqasim). Pricing alone cut residents’ car-driver share by 4 percentage points and peak network delay by 13&nbsp;%.</p>
-      </article>
+        <article class="project reveal">
+          <div class="head"><h4>Flight Dynamics, ARIS</h4><span class="code private">Team code private</span></div>
+          <div class="meta">ARIS student space initiative · since 2026</div>
+          <p>Simulation and analysis of rocket flight behaviour for EOS, ARIS’s current rocket project.</p>
+        </article>
 
-      <article class="project">
-        <div class="head"><h3>Njord</h3><span class="code private">Code private · course</span></div>
-        <div class="meta">Design of Parallel and High-Performance Computing, ETH · 2026 · team project</div>
-        <!-- <p>ONE SENTENCE: what Njord computes, what you parallelised, and the result.</p> -->
-      </article>
+        <article class="project reveal">
+          <div class="head"><h4>Mobility Credits for Fribourg</h4><a class="code" href="https://github.com/kkuehner/abmt2026-projectcode">Code ↗</a></div>
+          <div class="meta">ETH course project · 2026</div>
+          <p>Daily mobility-credit budgets with congestion-dependent prices in an agent-based transport simulation of the canton of Fribourg (MATSim/eqasim). Pricing alone cut residents’ car-driver share by 4 percentage points and peak network delay by 13&nbsp;%.</p>
+        </article>
 
-      <article class="project">
-        <div class="head"><h3>Wizard</h3><span class="code private">Code private · course</span></div>
-        <div class="meta">Software engineering course project, ETH · 2026 · team of 4</div>
-        <p>The card game Wizard in the browser, with the server as the only source of truth: each client sees the public state and its own hand, and a bot takes over when a player drops out.</p>
-      </article>
+        <article class="project reveal">
+          <div class="head"><h4>Njord: Training Wider Ocean-Forecasting GNNs</h4><span class="code private">Code private · course</span></div>
+          <div class="meta">Design of Parallel and High-Performance Computing, ETH · 2026 · team of 6</div>
+          <p>Njord is a graph neural network that forecasts Baltic Sea conditions. We are scaling it to wider models despite GPU memory limits and comparing activation checkpointing, graph partitioning with distributed Interaction Networks, and sparse graph transformers (my part). On one A100, checkpointing cut peak memory from 50 to 18&nbsp;GiB, but each training update took about 1.8× as long.</p>
+        </article>
 
-      <article class="project">
-        <div class="head"><h3>Network Analytics: CS2</h3><a class="code" href="https://gitlab.ethz.ch/kkuehner/network_analytics_cs2">Code ↗</a></div>
-        <div class="meta">ETH course project</div>
-        <!-- <p>ONE SENTENCE: which network you built, the methods and the main finding.</p> -->
-      </article>
+        <article class="project reveal">
+          <div class="head"><h4>Wizard</h4><span class="code private">Code private · course</span></div>
+          <div class="meta">Software engineering course project, ETH · 2026 · team of 4</div>
+          <p>The card game Wizard in the browser, with the server as the only source of truth: each client sees the public state and its own hand, and a bot takes over when a player drops out.</p>
+        </article>
 
-      <article class="project">
-        <div class="head"><h3>U-Watchlist</h3><a class="code" href="https://github.com/kkuehner/U-Watchlist">Code ↗</a></div>
-        <div class="meta">Personal project</div>
-        <p>A stock watchlist with custom categories, per-stock financial analysis and valuation tools such as the Graham Number and an interactive DCF. Spring Boot and H2, with a Python sidecar for market data.</p>
-      </article>
+        <article class="project reveal">
+          <div class="head"><h4>U-Watchlist</h4><a class="code" href="https://github.com/kkuehner/U-Watchlist">Code ↗</a></div>
+          <div class="meta">Personal project</div>
+          <p>A stock watchlist with custom categories, per-stock financial analysis and valuation tools such as the Graham Number and an interactive DCF. Spring Boot and H2, with a Python sidecar for market data.</p>
+        </article>
+      </div>
+
+      <div class="group">
+        <h3 class="group-title"><span class="dot" aria-hidden="true"></span>Completed <span class="count">2</span></h3>
+
+        <article class="project reveal">
+          <div class="head"><h4>Simulation of a Liquid Film</h4><span class="code private">Course presentation</span></div>
+          <div class="meta">Statistical Physics, ETH Zürich · May 2026 · with Dominik Fürer</div>
+          <p>A particle simulation of a thin liquid film, measuring its stability and surface tension as functions of temperature and the interaction parameters ε and σ. The film stays coherent up to about 100&nbsp;K. By 150&nbsp;K it has evaporated and the surface tension has dropped to roughly zero. A larger ε makes the film denser, with sharper interfaces.</p>
+        </article>
+
+        <article class="project reveal">
+          <div class="head"><h4>Network Analytics: Win Probability in Counter-Strike</h4><a class="code" href="https://gitlab.ethz.ch/kkuehner/network_analytics_cs2">Code ↗</a></div>
+          <div class="meta">Network Analytics course project, ETH · autumn 2025 · team project</div>
+          <p>Win-probability models for professional CS:GO rounds (ESTA dataset). We turned player positions into proximity graphs, with links up to about a bombsite apart, and fed the cluster features into DeepSet and Set Transformer models. Shapley values trace swings in win probability back to positioning and spending. Graph features alone already predict outcomes. Combined with the full game state, they match the reference paper. A custom demo parser applies the pipeline to our own matches to give beginners feedback.</p>
+        </article>
+      </div>
     </section>
   </main>
 </div>
 
-<footer>Zürich · Updated November 2026</footer>
+<footer>Zürich · Updated December 2026</footer>
+
+<script>
+  (function () {
+    var items = document.querySelectorAll('.reveal');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function show(el, delay) {
+      delay = delay || 0;
+      el.style.setProperty('--d', delay + 's');
+      el.classList.add('in');
+      setTimeout(function () { el.classList.add('done'); }, delay * 1000 + 600);
+    }
+    if (reduce || !('IntersectionObserver' in window)) { items.forEach(show); return; }
+    var io = new IntersectionObserver(function (entries) {
+      var batch = entries.filter(function (e) { return e.isIntersecting; });
+      batch.forEach(function (e, i) {
+        show(e.target, i * 0.07);
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    items.forEach(function (el) { io.observe(el); });
+  })();
+</script>
 
 </body>
 </html>
