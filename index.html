@@ -274,14 +274,14 @@
         </article>
 
         <article class="project has-media reveal">
-          <button class="media" type="button" data-full="images/njord-architecture.webp" aria-label="Enlarge figure: Schematic of one Njord forecasting step: grid to mesh, hierarchical mesh processor, mesh to grid">
-            <img src="images/njord-architecture.webp" alt="Schematic of one Njord forecasting step: grid to mesh, hierarchical mesh processor, mesh to grid" width="800" height="778" loading="lazy" decoding="async">
+          <button class="media" type="button" data-full="images/njord-poster.webp" aria-label="Enlarge poster: Scaling Njord across GPUs">
+            <img src="images/njord-poster-thumb.webp" alt="Work-in-progress poster: the Njord ocean-forecasting GNN, single-GPU memory baseline, mesh partitioning across GPUs, distributed training checks and sparse graph transformer results" width="800" height="600" loading="lazy" decoding="async">
             <span class="enlarge">Enlarge ↗</span>
           </button>
           <div class="body">
             <div class="head"><h4>Njord: Training Wider Ocean-Forecasting GNNs</h4><span class="code private">Code private · course</span></div>
             <div class="meta">Design of Parallel and High-Performance Computing, ETH · 2026 · team of 6</div>
-            <p>Njord is a graph neural network that forecasts Baltic Sea conditions. We are scaling it to wider models despite GPU memory limits and comparing activation checkpointing, graph partitioning with distributed Interaction Networks, and sparse graph transformers (my part). On one A100, checkpointing cut peak memory from 50 to 18&nbsp;GiB, but each training update took about 1.8× as long.</p>
+            <p>Njord is a graph neural network that forecasts the global ocean on a 1° grid. We are scaling it to wider models by splitting the ocean mesh across GPUs, compared against activation checkpointing and sparse graph transformers (my part). Training on 2 or 3 GPUs reproduces the single-GPU result, and sparse attention makes training updates 3–4× faster, though its accuracy still trails by about 10&nbsp;%.</p>
           </div>
         </article>
 
