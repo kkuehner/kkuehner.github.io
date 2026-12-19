@@ -128,6 +128,7 @@
   .code.private { color: var(--muted); background: var(--fill); font-weight: 500; }
   .meta { font-size: 0.875rem; color: var(--muted); margin: 4px 0 8px; }
   .project p { margin: 0; }
+  .project p.paper { margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
 
   /* Scroll reveal (only when JS runs and motion is allowed) */
   .js .reveal {
@@ -272,6 +273,7 @@
             <div class="head"><h4>Mobility Credits for Fribourg</h4><a class="code" href="https://github.com/kkuehner/abmt2026-projectcode" target="_blank" rel="noopener">Code ↗</a></div>
             <div class="meta">ETH, 2026</div>
             <p>Daily mobility-credit budgets with congestion-dependent prices in an agent-based transport simulation of the canton of Fribourg (MATSim/eqasim). In a second step, the budgets are distributed so that they account for socio-economic and spatial factors.</p>
+            <p class="paper">Reference: <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6497121" target="_blank" rel="noopener">MobilityCoins: An Agent-Based Approach to Simulating Tradable Mobility Credits</a> (SSRN)</p>
           </div>
         </article>
 
@@ -284,11 +286,12 @@
             <div class="head"><h4>Njord: Training Wider Ocean-Forecasting GNNs</h4><a class="code" href="https://github.com/Hatim1709/baltic-sea-forecasting" target="_blank" rel="noopener">Code ↗</a></div>
             <div class="meta">ETH, 2026</div>
             <p>Njord is a graph neural network that forecasts the global ocean on a 1° grid. We are investigating scaling it to wider models by splitting the ocean mesh across GPUs, combined with activation checkpointing and sparse graph transformers.</p>
+            <p class="paper">Reference: <a href="https://arxiv.org/pdf/2605.15470" target="_blank" rel="noopener">Njord: A Probabilistic Graph Neural Network for Ensemble Ocean Forecasting</a> (Holmberg et al., 2026)</p>
           </div>
         </article>
 
         <article class="project reveal">
-          <div class="head"><h4>Wizard</h4></div>
+          <div class="head"><h4>Wizard</h4><a class="code" href="https://rwizard.eu" target="_blank" rel="noopener">Play ↗</a></div>
           <div class="meta">ETH, 2026</div>
           <p>Implementation of the card game Wizard. It is written entirely in C++17: the game server uses Boost.Asio and Boost.Beast WebSockets, and the same game rules are compiled with Emscripten to WebAssembly for the browser client.</p>
         </article>
@@ -301,7 +304,7 @@
       </div>
 
       <div class="group">
-        <h3 class="group-title"><span class="dot" aria-hidden="true"></span>Completed <span class="count">2</span></h3>
+        <h3 class="group-title"><span class="dot" aria-hidden="true"></span>Completed <span class="count">3</span></h3>
 
         <article class="project has-media reveal">
           <button class="media" type="button" data-full="images/liquid-film-poster.webp" aria-label="Enlarge poster: Simulation of a Liquid Film">
@@ -315,6 +318,12 @@
           </div>
         </article>
 
+        <article class="project reveal">
+          <div class="head"><h4>DebtGuard: IT Debt in Hospitals</h4></div>
+          <div class="meta">University of St. Gallen, 2025–2026</div>
+          <p>Research assistant in the innovation project DebtGuard, which aims to identify and operationalize IT debt in hospitals.</p>
+        </article>
+
         <article class="project has-media reveal">
           <button class="media" type="button" data-full="images/csgo-poster.webp" aria-label="Enlarge poster: Networks in CS:GO" style="--mbg:#eeece1">
             <img src="images/csgo-poster-thumb.webp" alt="Project poster: player graphs on the map, model results (AUC 0.852) and coaching examples from our own games" width="800" height="600" loading="lazy" decoding="async">
@@ -324,6 +333,7 @@
             <div class="head"><h4>Network Analytics: Win Probability in Counter-Strike</h4><a class="code" href="https://gitlab.ethz.ch/kkuehner/network_analytics_cs2" target="_blank" rel="noopener">Code ↗</a></div>
             <div class="meta">ETH, 2025</div>
             <p>Win-probability models for professional CS:GO rounds, trained on the ESTA dataset. Player positions are turned into proximity graphs, whose cluster features feed DeepSet and Set Transformer models. Shapley values then trace swings in win probability back to positioning and spending. A custom demo parser and evaluation engine apply the same pipeline to any match, giving beginners feedback on their play.</p>
+            <p class="paper">Reference: <a href="https://cdn.prod.website-files.com/68d6be744d7efccc2207f571/68d6be744d7efccc220808e8_Evaluating%20Player%20Actions%20in%20Professional%20Counter%20Strike.pdf" target="_blank" rel="noopener">Evaluating Player Actions in Professional Counter-Strike using Temporal Heterogeneous Graph Neural Networks</a> (Szmida &amp; Toka, MIT Sloan SAC 2026)</p>
           </div>
         </article>
       </div>
